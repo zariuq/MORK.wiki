@@ -1,5 +1,7 @@
 On this page, I will document some things I've learned about MM2/MORK in practice.  They may be very naive as I am working with MM2 without documentation by trial and error.
 
+The "code as documentation" can be insepected in [kernel/src/space.rs](https://github.com/trueagi-io/MORK/blob/728e83e3d396ed409be0124167034b43652d68e6/kernel/src/space.rs#L1308) at the interpret function.
+
 ## Generic Observations
 
 1. ; denotes comments (as in HE MeTTa)
