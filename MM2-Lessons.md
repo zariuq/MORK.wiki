@@ -1,11 +1,13 @@
 On this page, I will document some things I've learned about MM2/MORK in practice.  They may be very naive as I am working with MM2 without documentation by trial and error.
 
+## Generic Observations
+
 1. ; denotes comments (as in HE MeTTa)
 2. _**exec**_ statements execute once and vanish (over all possible matches, I think). (exec priority (, (match) (match)) (, (out) (out))
 3. The priority is lexicographic and can be used to assign names, e.g., (exec (1 meep) ...).
 4. Variables are not instantiated if added to other symbols, e.g., "meep$4u".
 
-
+## Function Application
 It seems like "function application" doesn't exist.  This needs to be defined explicitly:
 
 MM2:
@@ -41,3 +43,14 @@ Output:
 `(ev (: (@ test-fn ⟨0⟩) ⟨term⟩))`
 `(ev (: (@ test-fn ⟨t⟩) ⟨term⟩))`
 `(ev (: (@ ⟨a2⟩ tt) (: (⟨=⟩ (⟨+⟩ ⟨t⟩ ⟨0⟩) ⟨t⟩) ⟨|-⟩)))`
+
+Whereas the following works:
+      ```(exec (4 app1)
+        (, (ev $a)
+            (ev (: $name (-> $a $b))))
+        (, (ev $b)
+            (debug completed ($name $a) for $b))```
+
+Out: 
+`(debug completed (⟨a2⟩ (: ⟨t⟩ ⟨term⟩)) for (: (⟨=⟩ (⟨+⟩ ⟨t⟩ ⟨0⟩) ⟨t⟩) ⟨|-⟩))`
+`(ev (: (⟨=⟩ (⟨+⟩ ⟨t⟩ ⟨0⟩) ⟨t⟩) ⟨|-⟩))`
