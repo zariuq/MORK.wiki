@@ -59,12 +59,14 @@ Out:
 
 ## Space Query Mechanism [Claude]
 The [N] notation in queries specifies traversal depth in the tree structure. When you write:
-rustexpr!(s, "[2] ev [3] : [3] ⟨->⟩ [3] ⟨=⟩ [3] ⟨+⟩ ⟨t⟩ ⟨0⟩ ⟨t⟩...")
+
+expr!(s, "[2] ev [3] : [3] ⟨->⟩ [3] ⟨=⟩ [3] ⟨+⟩ ⟨t⟩ ⟨0⟩ ⟨t⟩...")
+
 You're telling the space:
 
-[2] ev - Start at depth 2, match nodes labeled ev
-[3] : - From there, go to depth 3 and match :
-[3] ⟨->⟩ - At depth 3, match ⟨->⟩
-And so on...
+* [2] ev - Start at depth 2, match nodes labeled ev
+* [3] : - From there, go to depth 3 and match :
+* [3] ⟨->⟩ - At depth 3, match ⟨->⟩
+* And so on...
 
 The numbers control how deep into the tree structure the matcher traverses from each point.
